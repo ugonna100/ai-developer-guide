@@ -14,8 +14,6 @@ This page describes how to set up specific tools and editors, as well as how to 
         - [5. Use Cursor's 'Rules' feature (related: 'Memories')](#5-use-cursors-rules-feature-related-memories)
     - [Claude Code](#claude-code)
         - [Slash Commands](#slash-commands)
-    - [Claude Desktop](#claude-desktop)
-- [MCP](#mcp)
 - [Extending the Guide or Project Specific Guides](#extending-the-guide-or-project-specific-guides)
 - [Building Your Own Guide](#building-your-own-guide)
 - [Installing Locally](#installing-locally)
@@ -37,7 +35,7 @@ Create a local [GitHub Copilot Instructions file](https://docs.github.com/en/cop
 ```bash
 cat << EOF > .github/copilot-instructions.md
 Read the developer guide at:
-  https://github.com/dwmkerr/ai-developer-guide
+  C:/Code/ai-developer-guide/README.md
 You MUST follow the rules in this guide.
 EOF
 ```
@@ -52,7 +50,7 @@ To have Cursor consider the guide _during a single conversation in the Chat wind
 
 ```
 Read the developer guide at:
-  https://github.com/dwmkerr/ai-developer-guide
+  C:/Code/ai-developer-guide/README.md
 You MUST follow the rules in this guide.
 ```
 
@@ -80,7 +78,7 @@ Or paste key excerpts in the first prompt of a session:
 
 ```
 Use the following guide as your baseline for all code generation:
-https://github.com/dwmkerr/ai-developer-guide
+C:/Code/ai-developer-guide/README.md
 ````
 
 However, we've all seen Cursor agents become confused and start rabbit-holing _within a single task_ so you may not find this approach adequate to meet your needs. Further, it isn't persistent across sessions, let alone across projects. 
@@ -125,7 +123,7 @@ Create a `CLAUDE.md` file in your project directory. Load the guide and add any 
 ```bash
 cat << EOF > ./CLAUDE.md
 Read the developer guide at:
-  https://github.com/dwmkerr/ai-developer-guide
+  C:/Code/ai-developer-guide/README.md
 You MUST follow the rules in this guide.
 
 # Additional Instructions
@@ -133,12 +131,6 @@ You MUST follow the rules in this guide.
 # - Item 2
 # - ...etc
 EOF
-```
-
-You can also use the [MCP Server](#mcp) with Claude Code:
-
-```bash
-claude mcp add ai-developer-guide -- npx -y @dwmkerr/ai-developer-guide-mcp
 ```
 
 #### Slash Commands
@@ -163,60 +155,16 @@ mkdir -p ~/.claude/commands
 target_dir="${user_dir}"
 slash_command="aidg-review.md"
 
-# Download the command to the target directory.
-curl -o "${target_dir}/${slash_command}" \
-  https://raw.githubusercontent.com/dwmkerr/ai-developer-guide/main/docs/claude/slash-commands/${slash_command}.md
+# Copy the command to the target directory.
+cp C:/Code/ai-developer-guide/docs/claude/slash-commands/${slash_command} "${target_dir}/"
 
 # Or if you have this repo cloned locally symlink the guides if you expect
 # to update them 
-ln -sf ~/repos/github/dwmkerr/ai-developer-guide/docs/claude/slash-commands/aidg-review.md \
+ln -sf C:/Code/ai-developer-guide/docs/claude/slash-commands/aidg-review.md \
   ~/.claude/commands/
 ```
 
-Once installed, use `/command-name` in any Claude Code session. The command uses the AIDG MCP tools to fetch relevant guides and can identify gaps in guide coverage.
-
-### Claude Desktop
-
-Go go 'Claude > Settings > Developer' then choose 'Edit Config' and add the [MCP Server Configuration](#mcp).
-
-## MCP
-
-You can use the `@dwmkerr/ai-developer-guide` MCP server to integrate your LLM to the guide:
-
-```json
-{
-  "ai-developer-guide": {
-    "command": "npx",
-    "args": ["-y", "@dwmkerr/ai-developer-guide-mcp"]
-  }
-}
-```
-
-Configuration:
-
-| Parameter    | Usage                                                                    |
-|--------------|--------------------------------------------------------------------------|
-| `--base-url` | Use a custom location for the developer guide, such as your own version. |
-
-For details on how to build the server locally, debug, extend, check the [MCP Server README](../mcp/ai-developer-guide-mcp/README.md).
-
-Run as a Docker container:
-
-```bash
-docker run -p 8080:8080 ghcr.io/dwmkerr/ai-developer-guide-mcp:latest
-# todo comment the mcp/sse url below.
-```
-
-Deploy to Kubernetes:
-
-```bash
-# Install from GHCR, optionally creating the Ark MCP server resource type.
-helm upgrade --install ai-developer-guide oci://ghcr.io/dwmkerr/charts/ai-developer-guide-mcp \
-  --set mcpServer.create=true
-
-# The MCP Server will be available in Ark:
-kubectl get mcpserver
-```
+Once installed, use `/command-name` in any Claude Code session. The command reads the AIDG guides to fetch relevant guides and can identify gaps in guide coverage.
 
 ## Extending the Guide or Project Specific Guides
 
@@ -225,7 +173,7 @@ Create a file in your project directory, point at the developer guide and then e
 ```md
 cat << EOF > ai-developer-guide.md
 Read the developer guide at:
-  https://github.com/dwmkerr/ai-developer-guide
+  C:/Code/ai-developer-guide/README.md
 You MUST follow the rules in this guide.
 
 You MUST also follow the rules below which apply to this project:
@@ -246,8 +194,7 @@ Then prompt your AI to read this guide.
 To install a local copy of the guide you can run the script below:
 
 ```bash
-curl -O https://raw.githubusercontent.com/dwmkerr/ai-developer-guide/main/README.md \
-    > ai-developer-guide.md
+cp C:/Code/ai-developer-guide/README.md ai-developer-guide.md
 ```
 
 Then prompt your AI to use it:
@@ -264,7 +211,7 @@ If you are building your own guide you can ask your AI to be very explicit when 
 
 ```
 Read the developer guide at:
-  https://github.com/dwmkerr/ai-developer-guide
+  C:/Code/ai-developer-guide/README.md
 You MUST follow the rules in this guide.
 We are going to improve the guide together while we do our regular work:
 - When you use the guide, be explicit in our discussion, especially if you need to read a more detailed guide

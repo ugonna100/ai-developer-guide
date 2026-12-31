@@ -14,7 +14,7 @@ check-tokens: # check the tokens in each file used by AI
 	python .github/scripts/check_tokens.py
 
 .PHONY: site-build
-site-build: # build the the MCP server site
+site-build: # build the site
 	mkdir -p ./site
 	python .github/scripts/generate_json.py README.md ./site
 

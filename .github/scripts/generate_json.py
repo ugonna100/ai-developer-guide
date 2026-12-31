@@ -290,38 +290,12 @@ def create_index_html(output_dir, generated_guides, project_dir):
         <div class="row justify-content-center">
             <div class="col-lg-10">
                 <h1>AI Developer Guide API</h1>
-                <p class="lead">JSON API providing standards, patterns and principles for effective AI-assisted development. This API is used by the MCP server to connect LLMs to the guide.</p>
+                <p class="lead">JSON API providing standards, patterns and principles for effective AI-assisted development.</p>
                 
-                <div class="alert alert-primary">
-                    <h5><i class="bi bi-rocket-takeoff"></i> Quickstart</h5>
-                    <p class="mb-2">Add this JSON structure to your AI assistant (Claude Desktop, Cursor, VS Code, etc.):</p>
-                    <div class="bg-dark p-3 rounded">
-                        <pre class="text-light mb-0"><code>{{
-  "mcpServers": {{
-    "ai-developer-guide": {{
-      "command": "npx",
-      "args": ["@dwmkerr/ai-developer-guide-mcp"]
-    }}
-  }}
-}}</code></pre>
-                    </div>
-                    <p class="mt-2 mb-2">
-                        <a href="https://github.com/dwmkerr/ai-developer-guide/tree/main/mcp" class="alert-link">
-                            See the MCP documentation for detailed setup instructions (Claude, Cursor, VS Code, etc.) →
-                        </a>
-                    </p>
-                    <p class="mb-2"><strong>Example prompt:</strong> <em>"Review my Python code and suggest improvements following best practices"</em></p>
-                    
-                    <div class="mt-3 p-2 bg-light rounded">
-                        <small class="text-muted"><strong>Test with MCP Inspector:</strong></small><br>
-                        <code class="small">npx @modelcontextprotocol/inspector npx @dwmkerr/ai-developer-guide-mcp</code>
-                    </div>
-                </div>
-
                 <div class="row">
                     <div class="col-md-8">
                         <h2>About This API</h2>
-                        <p>This JSON API serves the AI Developer Guide content in a structured format that can be consumed by Large Language Models (LLMs) through the Model Context Protocol (MCP) server.</p>
+                        <p>This JSON API serves the AI Developer Guide content in a structured format that can be consumed by Large Language Models (LLMs).</p>
                         
                         <h3>Core Features</h3>
                         <ul>

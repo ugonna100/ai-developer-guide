@@ -5,24 +5,7 @@
   "packages": {
     ".": {
       "release-type": "simple",
-      "changelog-path": ".github/CHANGELOG.md",
-      "extra-files": [
-        {
-          "type": "json",
-          "path": "mcp/ai-developer-guide-mcp/package.json",
-          "jsonpath": "$.version"
-        },
-        {
-          "type": "yaml",
-          "path": "mcp/ai-developer-guide-mcp/chart/Chart.yaml",
-          "jsonpath": "$.version"
-        },
-        {
-          "type": "yaml",
-          "path": "mcp/ai-developer-guide-mcp/chart/Chart.yaml",
-          "jsonpath": "$.appVersion"
-        }
-      ]
+      "changelog-path": ".github/CHANGELOG.md"
     }
   }
 }

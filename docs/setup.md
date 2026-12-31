@@ -14,8 +14,6 @@ This page describes how to set up specific tools and editors, as well as how to 
         - [5. Use Cursor's 'Rules' feature (related: 'Memories')](#5-use-cursors-rules-feature-related-memories)
     - [Claude Code](#claude-code)
         - [Slash Commands](#slash-commands)
-    - [Claude Desktop](#claude-desktop)
-- [MCP](#mcp)
 - [Extending the Guide or Project Specific Guides](#extending-the-guide-or-project-specific-guides)
 - [Building Your Own Guide](#building-your-own-guide)
 - [Installing Locally](#installing-locally)
@@ -135,12 +133,6 @@ You MUST follow the rules in this guide.
 EOF
 ```
 
-You can also use the [MCP Server](#mcp) with Claude Code:
-
-```bash
-claude mcp add ai-developer-guide -- npx -y @dwmkerr/ai-developer-guide-mcp
-```
-
 #### Slash Commands
 
 This project provides custom Claude Code slash commands for applying AIDG standards:
@@ -173,50 +165,7 @@ ln -sf ~/repos/github/dwmkerr/ai-developer-guide/docs/claude/slash-commands/aidg
   ~/.claude/commands/
 ```
 
-Once installed, use `/command-name` in any Claude Code session. The command uses the AIDG MCP tools to fetch relevant guides and can identify gaps in guide coverage.
-
-### Claude Desktop
-
-Go go 'Claude > Settings > Developer' then choose 'Edit Config' and add the [MCP Server Configuration](#mcp).
-
-## MCP
-
-You can use the `@dwmkerr/ai-developer-guide` MCP server to integrate your LLM to the guide:
-
-```json
-{
-  "ai-developer-guide": {
-    "command": "npx",
-    "args": ["-y", "@dwmkerr/ai-developer-guide-mcp"]
-  }
-}
-```
-
-Configuration:
-
-| Parameter    | Usage                                                                    |
-|--------------|--------------------------------------------------------------------------|
-| `--base-url` | Use a custom location for the developer guide, such as your own version. |
-
-For details on how to build the server locally, debug, extend, check the [MCP Server README](../mcp/ai-developer-guide-mcp/README.md).
-
-Run as a Docker container:
-
-```bash
-docker run -p 8080:8080 ghcr.io/dwmkerr/ai-developer-guide-mcp:latest
-# todo comment the mcp/sse url below.
-```
-
-Deploy to Kubernetes:
-
-```bash
-# Install from GHCR, optionally creating the Ark MCP server resource type.
-helm upgrade --install ai-developer-guide oci://ghcr.io/dwmkerr/charts/ai-developer-guide-mcp \
-  --set mcpServer.create=true
-
-# The MCP Server will be available in Ark:
-kubectl get mcpserver
-```
+Once installed, use `/command-name` in any Claude Code session. The command reads the AIDG guides to fetch relevant guides and can identify gaps in guide coverage.
 
 ## Extending the Guide or Project Specific Guides
 

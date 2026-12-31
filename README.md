@@ -4,17 +4,15 @@
   <h3 align="center">Empower your AI with standards, patterns and principles for sane, effective and maintainable development.</h3>
   <p align="center">
     <img src="https://img.shields.io/endpoint?url=https://dwmkerr.github.io/ai-developer-guide/version-badge.json" alt="Version" />
-    <a href="https://www.npmjs.com/package/@dwmkerr/ai-developer-guide-mcp"><img src="https://img.shields.io/npm/v/%40dwmkerr/ai-developer-guide-mcp" alt="ai-developer-guide-mcp"></a>
     <!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
 <a href="https://github.com/dwmkerr/ai-developer-guide/blob/main/docs/contributors.md"><img src="https://img.shields.io/github/all-contributors/dwmkerr/ai-developer-guide?color=ee8449&style=flat-square" alt="All Contributors" /></a>
 <!-- ALL-CONTRIBUTORS-BADGE:END -->
-    <a href="https://github.com/sponsors/dwmkerr/sponsorships?frequency=one-time&amount=5"><img src="https://img.shields.io/badge/thanks-donate-ea4aaa?logo=githubsponsors&logoColor=white" alt="Donate"></a>
   </p>
   <p align="center">
     <a href="#quickstart">Quickstart</a> |
     <a href="#the-golden-rules">The Golden Rules</a> |
     <a href="#the-developer-guide">The Developer Guide</a> |
-    <a href="./docs/setup.md">Setup & MCP Instructions</a> |
+    <a href="./docs/setup.md">Setup</a> |
     <a href="./docs/examples.md">Examples</a> |
     <a href="./docs/about.md">About</a>
   </p>
@@ -29,27 +27,6 @@ Point your LLM/agents/editor at this guide and you will get significantly improv
 - [...and much, much, more](./docs/about.md)
 
 ## Quickstart
-
-Prompt your LLM, VS Code, Cursor, etc:
-
-```md
-Read the developer guide at:
-  https://github.com/dwmkerr/ai-developer-guide
-You MUST follow the rules in this guide. Summarise its intent in three lines.
-```
-
-Or use the [AI Developer Guide MCP Server](./mcp/ai-developer-guide-mcp/README.md) to integrate with Claude Desktop, Claude Code, VS Code, and other MCP-compatible tools:
-
-```json
-{
-  "ai-developer-guide": {
-    "command": "npx",
-    "args": ["-y", "@dwmkerr/ai-developer-guide-mcp"]
-  }
-}
-```
-
-The MCP Server is also available as a [Docker Image](#TODO link to docker guide in mcp readme) and a [Helm Chart](# TODO link to helm chart in mcp readme) which can optionally deploy to [Ark](https://github.com/mckinsey/agents-at-scale-ark).
 
 The AI Developer Guide is like a set of **super-charged coding instructions** for an LLM.
 

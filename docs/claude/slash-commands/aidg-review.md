@@ -31,7 +31,7 @@ Review code changes against AIDG standards.
    - If `--pr` provided: Check if `gh` CLI is available with `command -v gh`, then use `gh pr view <PR_ID> --json title,body,comments,files` and `gh pr diff <PR_ID>`
    - Otherwise: Use `git diff <target-branch>...HEAD`
 
-3. **Fetch AIDG guides**: Read the main guide at `https://github.com/dwmkerr/ai-developer-guide`, then any linked guides relevant to the changed file types.
+3. **Fetch AIDG guides**: Read the main guide at `C:/Code/ai-developer-guide/README.md`, then any linked guides relevant to the changed file types.
 
 4. **Analyze changes**: Read files changed against the target branch and review against AIDG standards. If reviewing PR, also consider existing GitHub comments and any content in the PR which gives context on issues, goals of the PR, etc.
 
